@@ -18,6 +18,12 @@ a{color:inherit}
 .sv-basis{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .sv-basis span{font-size:12px;border:1px solid var(--color-border-line);border-radius:999px;padding:3px 10px;color:var(--color-fg-muted);background:var(--color-panel)}
 .sv-basis span b{color:var(--color-fg);font-weight:600}
+.sv-srclist{display:grid;gap:0;font-size:13px}
+.sv-srcrow{display:grid;grid-template-columns:130px 1fr 110px;gap:8px;padding:8px 2px;border-bottom:1px solid var(--color-border-line);align-items:baseline}
+.sv-srcrow b{font-weight:600}
+.sv-srcrow span{color:var(--color-fg-muted)}
+.sv-srcrow em{font-style:normal;color:var(--color-fg-muted);text-align:right;white-space:nowrap}
+@media (max-width:560px){.sv-srcrow{grid-template-columns:1fr auto;gap:2px 8px}.sv-srcrow span{grid-column:1/-1;grid-row:2;font-size:12.5px}.sv-srcrow em{grid-row:1;grid-column:2}}
 .sv-srctable{width:100%;border-collapse:collapse;font-size:13px}
 .sv-srctable th,.sv-srctable td{border-bottom:1px solid var(--color-border-line);padding:7px 8px;text-align:left;vertical-align:top}
 .sv-srctable th{color:var(--color-fg-muted);font-weight:600;background:var(--color-panel)}
@@ -1704,7 +1710,7 @@ seoul-trail-21,23,2506.0,68.6,30/31일 관측 / 31/31일 관측,혼잡
     <section id="map-sec">
       <h2>지도</h2>
       <p class="cap">점을 누르면 그 코스가 선택돼요. 순환형은 출발점으로 돌아오는 코스예요. 선택한 코스는 시작점→종료점 선과 쿨다운 카페(★)가 함께 보여요.</p>
-      <p class="sv-src"><b>출처·기준</b> 서울둘레길 21코스(서울둘레길 누리집 공식 노선거리), 한강·하천 21코스(하천 7: 서울시 테마산책길·송파둘레길 공식 안내, 한강 14: 한강공원 코스·OpenStreetMap 10/17 조회, 10/31 최종 21선 확정), 역세권 루프 15코스(5개 역 기준 팀 설계, OpenStreetMap 보행경로로 거리 실측), 명소 6코스(팀 큐레이션, 서울 밖 4코스 제외). 거리는 카카오맵 도보 최단거리로 교차검증(11/9), 좌표는 카카오맵 대조로 4개 지점 보정.</p>
+      <p class="sv-src"><b>출처</b> 서울둘레길·한강·하천 공식 안내, OpenStreetMap, 팀 설계 · 2026.10</p>
       <div class="sv-map" data-draw="map" data-source="courses seoul_gu"></div>
       <div class="sv-legend">
         <span style="--sw:var(--sv-c0)">한강공원 수변</span><span style="--sw:var(--sv-c1)">도심 하천 수변</span><span style="--sw:var(--sv-c2)">서울둘레길</span><span style="--sw:var(--sv-c3)">도심 명소</span><span style="--sw:var(--sv-c4)">도심 역세권 루프</span>
@@ -1740,7 +1746,7 @@ seoul-trail-21,23,2506.0,68.6,30/31일 관측 / 31/31일 관측,혼잡
         <p class="sv-note"><b>여유형</b> 평탄도(25%)·신호 적음(20%)·낮 시간 한적함(15%)과 화장실·음수대·공원(40%)을 함께 본, 부담 없이 달리는 여유 러닝</p>
         <p class="sv-note"><b>기록형</b> 신호 대기 방해가 적은 연속 보행로(40%)와 평탄한 주로(40%)에서 최고 페이스를 달성하는 기록 단축 러닝</p>
         <p class="sv-note"><b>크루형</b> 지하철역 접근성(35%)과 필수 화장실(25%)을 갖추고, 코스 후 단체 뒤풀이 카페(20%)를 즐기는 크루 모임 러닝</p>
-        <p class="sv-src"><b>출처·기준</b> 63개 코스 안의 상대 점수(Min-Max 정규화 → 70~99). 가중치는 팀 설계값이며 민감도 분석은 하지 않았어요.</p>
+        <p class="sv-src"><b>기준</b> 63개 코스 안의 상대 점수(70~99) · 가중치는 팀 설계값</p>
       </div>
       <div class="sv-box" id="box-env">
         <h3>편의·안전</h3>
@@ -1750,7 +1756,7 @@ seoul-trail-21,23,2506.0,68.6,30/31일 관측 / 31/31일 관측,혼잡
         <div class="sv-kv"><span>CCTV</span><b><span data-draw="dv" data-f="cctv_count">—</span>대</b></div>
         <div class="sv-kv"><span>가로등</span><b><span data-draw="dv" data-f="lamp_count">—</span>개</b></div>
         <p class="sv-note">가로등은 차도·교량 가로등 자료라 산길·골목 보안등은 포함되지 않아요. 해당 코스는 "—"(자료 없음)로 표시해요.</p>
-        <p class="sv-src"><b>출처·기준</b> CCTV 표준데이터(방범용)·서울시 가로등·서울시 주요 공원현황·화장실(4,455곳)·아리수 음수대(1,684곳) 공공데이터(2026-10-10 수집, 10-19 좌표 오류 정제)를 코스 주변으로 집계. 가로등은 차도·교량만 있어 일부 코스는 자료 없음.</p>
+        <p class="sv-src"><b>출처</b> 서울시 CCTV·가로등·화장실·음수대·공원 공공데이터 · 2026.10</p>
       </div>
       <div class="sv-box" id="box-move">
         <h3>교통·이동</h3>
@@ -1759,7 +1765,7 @@ seoul-trail-21,23,2506.0,68.6,30/31일 관측 / 31/31일 관측,혼잡
         <div class="sv-kv"><span>횡단보도(시·종점 400m)</span><b><span data-draw="dv" data-f="crosswalk_count_400m">—</span>개</b></div>
         <div class="sv-kv"><span>보행 신호(시·종점 400m)</span><b><span data-draw="dv" data-f="ped_signal_count_400m">—</span>개</b></div>
         <p class="sv-note">걷는 시간은 직선거리 80m를 1분으로 계산했어요.</p>
-        <p class="sv-src"><b>출처·기준</b> 서울시 역사마스터 정보, 서울시 신호등 관련 정보·잔여시간 표시 신호등 현황·자치구 횡단보도 정보(2026-10-14 수집). 시·종점 400m 안 개수이며 실제 신호 대기를 잰 값은 아니에요.</p>
+        <p class="sv-src"><b>출처</b> 서울시 지하철역·신호등·횡단보도 공공데이터 · 2026.10 · 시·종점 400m 안 개수</p>
       </div>
       <div class="sv-box" id="box-cafe">
         <h3>☕ 쿨다운 카페</h3>
@@ -1770,7 +1776,7 @@ seoul-trail-21,23,2506.0,68.6,30/31일 관측 / 31/31일 관측,혼잡
         <div class="sv-kv"><span>지도</span><span data-draw="cafelk"></span></div>
         <div data-draw="alts" data-source="courses"></div>
         <p class="sv-note">쿨다운 카페는 러닝 뒤 쉬어 갈 수 있게 종료점 근처에서 음료와 좌석이 있는 카페를 골랐어요. 영업 여부는 지도앱 기준으로 확인했고 현장 확인은 아니에요. 거리는 종료점에서 잰 직선거리예요.</p>
-        <p class="sv-src"><b>출처·기준</b> 휴게음식점 인허가 자료의 종료점 주변 후보 189곳을 2026년 11월 지도앱과 대조(영업 151 · 폐업 21 · 확인 불가 10 · 부적합 7). 영업시간은 지도앱 표시 기준이며 방문 전 다시 확인해 주세요.</p>
+        <p class="sv-src"><b>출처</b> 휴게음식점 인허가 + 지도앱 영업 확인 · 2026.11 · 방문 전 영업시간 확인</p>
       </div>
     </div>
     <div class="sv-box" id="box-people">
@@ -1784,23 +1790,21 @@ seoul-trail-21,23,2506.0,68.6,30/31일 관측 / 31/31일 관측,혼잡
       <div class="sv-hour" data-draw="hourly" data-source="hourly"></div>
       <div class="sv-legend"><span style="--sw:var(--color-ok)">여유</span><span style="--sw:var(--cds-chart-muted)">보통</span><span style="--sw:var(--color-warn)">혼잡</span><span style="--sw:var(--color-bad)">매우 혼잡</span><span style="--sw:var(--cds-chart-grid)">자료 없음</span></div>
       <p class="sv-note">막대 높이는 시작·종료점 주변(250m 격자) 생활인구, 색은 같은 시간대 다른 지점과 비교한 혼잡도예요(2026년 10월 월평균, 백분위 25·50·75 기준). 러너 수가 아니라 그 주변에 있는 사람 수예요. 관측일이 하루뿐인 시간은 등급을 숨겨요. 주말·평일 구분 없는 월평균이에요.</p>
-        <p class="sv-src"><b>출처·기준</b> 서울시 생활인구(250m 격자) 2026년 10월 1~31일. 같은 격자·시간의 관측일 평균이며, 막대에 마우스를 올리면 관측일 수가 보여요.</p>
+        <p class="sv-src"><b>출처</b> 서울시 생활인구(250m 격자) · 2026년 10월 평균</p>
     </div>
   </section>
 
   <section id="sources">
     <h2>데이터 출처와 기준 시점</h2>
-    <table class="sv-srctable">
-      <tr><th>정보</th><th>출처</th><th>기준 시점·범위</th><th>화면에서 쓰인 곳</th></tr>
-      <tr><td>러닝 코스 63개</td><td>서울둘레길 누리집 공식 노선거리(21코스) · 하천 7코스: 서울시 테마산책길(서울두드림길)·송파둘레길 공식 안내 · 한강 14코스: 한강공원 코스·OpenStreetMap (나들목 기준 보정 6곳, 탄천 코스는 서울 경계 문제로 제외) · 역세권 루프 15코스: 5개 역 기준 팀 설계, OpenStreetMap 보행경로 실측 · 명소 6코스: 팀 큐레이션(서울 밖 제외)</td><td>둘레길 2026-10-10 수집 · 하천 10-15 수집 · OSM 10-17 조회 · 한강 대표 3선 10-22 추가 · 수변 21선 10-31 확정 · 카카오맵 도보 최단거리 교차검증 11-09(10코스, 차이 0~22%, 거리 단계 변화 없음) · 좌표 4개 지점 보정(11월)</td><td>지도, 코스 목록, 거리·난이도</td></tr>
-      <tr><td>생활인구</td><td>서울시 생활인구 (250m 격자)</td><td>2026.10.1~31 · 시간대별 관측일 평균</td><td>시간대별 혼잡도, 여유·크루형 점수</td></tr>
-      <tr><td>횡단보도·보행신호·신호등</td><td>서울시 신호등 관련 정보 · 잔여시간 표시 신호등 현황 · 자치구 횡단보도 정보</td><td>2026-10-14 수집 · 시·종점 400m 안 / 코스 위 개수</td><td>신호 방해 지수(PDI), 기록형 점수, 신호등 없는 코스</td></tr>
-      <tr><td>지하철역</td><td>서울시 역사마스터 정보</td><td>시·종점에서 가장 가까운 역, 직선거리</td><td>역에서 5분 이내, 출발·도착역, 크루형 점수</td></tr>
-      <tr><td>CCTV·가로등</td><td>CCTV 표준데이터(방범용) · 서울시 가로등 위치</td><td>2026-10-10 수집 · 10-19 정제 · 가로등은 차도·교량만</td><td>편의·안전</td></tr>
-      <tr><td>화장실·음수대·공원</td><td>서울시 주요 공원현황(150곳) · 화장실 공공데이터(4,455곳) · 아리수 음수대(1,684곳)</td><td>2026-10-10 수집 · 10-19 정제 · 코스 주변 개수</td><td>편의·안전, 여유·크루형 점수</td></tr>
-      <tr><td>쿨다운 카페</td><td>휴게음식점 인허가(업태 커피숍 등) + 지도앱 영업 확인</td><td>후보 189곳 · 2026년 11월 확인</td><td>쿨다운 카페 칸, 지도 ★</td></tr>
-      <tr><td>통합 데이터</td><td>팀 통합본</td><td>2026-11-21 v1.3 · 63코스 × 24시간 × 시/종점 = 3,024행</td><td>대시보드 전체</td></tr>
-    </table>
+    <div class="sv-srclist">
+      <div class="sv-srcrow"><b>러닝 코스 63개</b><span>서울둘레길·한강·하천 공식 안내, OpenStreetMap, 팀 설계</span><em>2026.10</em></div>
+      <div class="sv-srcrow"><b>생활인구(혼잡도)</b><span>서울시 생활인구</span><em>2026.10 월평균</em></div>
+      <div class="sv-srcrow"><b>신호등·횡단보도</b><span>서울시 공공데이터</span><em>2026.10</em></div>
+      <div class="sv-srcrow"><b>지하철역</b><span>서울시 역사마스터 정보</span><em>2026.10</em></div>
+      <div class="sv-srcrow"><b>안전·편의 시설</b><span>CCTV·가로등·화장실·음수대·공원 공공데이터</span><em>2026.10</em></div>
+      <div class="sv-srcrow"><b>쿨다운 카페</b><span>휴게음식점 인허가 + 지도앱 영업 확인</span><em>2026.11</em></div>
+      <div class="sv-srcrow"><b>통합 데이터</b><span>팀 통합본 v1.3</span><em>2026.11.21</em></div>
+    </div>
   </section>
 
   <section id="limits">

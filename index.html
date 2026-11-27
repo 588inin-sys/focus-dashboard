@@ -1704,7 +1704,7 @@ seoul-trail-21,23,2506.0,68.6,30/31일 관측 / 31/31일 관측,혼잡
     <label><input type="checkbox" id="f-toilet"> 화장실 있음</label>
     <label><input type="checkbox" id="f-water"> 음수대 있음</label>
     <label><input type="checkbox" id="f-cafe"> 쿨다운 카페 있음</label>
-    <label><input type="checkbox" id="f-late"> 평일 밤 9시까지 여는 카페</label>
+    <label><input type="checkbox" id="f-late"> 월~금 모두 21시 이후에도 영업하는 카페 포함</label>
     <span class="sv-count"><span data-draw="cnt">—</span>개 코스</span>
   </div>
   <p class="cap" id="howto"><b>이렇게 써 보세요</b> ① 달리기 목적 고르기 → ② 조건 체크하기 → ③ 목록에서 코스 누르기. 점수는 63개 코스끼리 비교한 상대 점수예요.</p>
@@ -1881,7 +1881,7 @@ dash.draw('list',function(el){ var d=dash.data('courses'); if(d.status!=='ok'){ 
   rows.forEach(function(c){ var b=document.createElement('button'); b.className='sv-item'; b.setAttribute('aria-pressed',cur&&cur.course_id===c.course_id?'true':'false');
     var t=document.createElement('div'); t.className='t'; t.textContent=c.course_name;
     var m=document.createElement('div'); m.className='m'; var dir=window.svDir(c); var fs=dir==='rev'?c.end_nearest_subway_name:c.start_nearest_subway_name, ts=dir==='rev'?c.start_nearest_subway_name:c.end_nearest_subway_name;
-    m.textContent=c.category+' · '+c.actual_km+'km · '+c.difficulty+' · '+fs+'역→'+ts+'역'+(dir==='rev'?' (반대 방향)':'')+' · 상대점수 여유 '+(+c.score_healing)+' · 기록 '+(+c.score_record)+' · 크루 '+(+c.score_crew)+(window.svF.time?(' · '+window.svTimeName[window.svF.time]+' '+window.svCong(c)):'')+(c.has_cafe==='예'?(c.cafe_late==='예'?' · ☕ 밤 9시까지':' · ☕'):'');
+    m.textContent=c.category+' · '+c.actual_km+'km · '+c.difficulty+' · '+fs+'역→'+ts+'역'+(dir==='rev'?' (반대 방향)':'')+' · 상대점수 여유 '+(+c.score_healing)+' · 기록 '+(+c.score_record)+' · 크루 '+(+c.score_crew)+(window.svF.time?(' · '+window.svTimeName[window.svF.time]+' '+window.svCong(c)):'')+(c.has_cafe==='예'?(c.cafe_late==='예'?' · ☕ 월~금 21시 이후':' · ☕'):'');
     b.appendChild(t); b.appendChild(m); b.addEventListener('click',function(){ window.svPick=c.course_id; window.svRedraw(); }); el.appendChild(b); }); });
 dash.draw('map',function(el){ var d=dash.data('courses'); if(d.status!=='ok'){ el.textContent=d.status==='error'?'불러오지 못했어요':'—'; return; }
   el.textContent=''; var gu=dash.data('seoul_gu'); var guOk=gu.status==='ok'&&gu.data&&gu.data.features;
